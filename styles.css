@@ -1,0 +1,279 @@
+/* --- 1. VARIABLES & COLORS --- */
+:root {
+    /* Core Colors */
+    --primary: #1e272e;       /* Dark Blue/Black for text */
+    --bg-color: #f1f2f6;      /* Light Grey Background */
+    --card-bg: #ffffff;       /* White for cards */
+    --text-color: #2f3542;    /* Dark Grey for reading */
+    
+    /* Glow Colors (High contrast, modern look) */
+    --glow-blue: rgba(15, 185, 177, 0.6);   /* For Experience/Work Samples (Teal/Blue) */
+    --glow-red: rgba(235, 59, 90, 0.6);     /* For Education/About (Pink/Red) */
+    --glow-gold: rgba(255, 215, 0, 0.65);   /* For Certificates/Achievements (Gold) */
+}
+
+/* --- 2. GLOBAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Smooth scrolling for navigation bar links */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 3. ANIMATION KEYFRAMES --- */
+/* Slide Up Fade for all main elements on load */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pulse (for certificate icons) */
+@keyframes softPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* --- 4. NAVIGATION BAR (SCROLLABLE) --- */
+.navbar {
+    position: static; /* Set to static so it scrolls with the page */
+    width: 100%;
+    background: var(--primary);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    color: #ffd700;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+}
+
+/* --- 5. LAYOUT & TYPOGRAPHY --- */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+section {
+    padding: 6rem 0;
+    scroll-margin-top: 20px; /* Space for smooth scrolling targets */
+}
+
+.center-text { text-align: center; }
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.huge-text {
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #57606f;
+}
+
+.section-label {
+    color: #eb3b5a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+/* Helper classes for text color (used in dark sections) */
+.white-text { color: white !important; }
+.white-text-muted { color: #ccc !important; font-style: italic; }
+
+/* --- 6. HEADER (HERO SECTION) --- */
+header {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e272e;
+    text-align: center;
+    color: white;
+    position: relative;
+    animation: fadeInUp 1s ease-out;
+    padding-top: 0;
+}
+
+.intro-tag { font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; opacity: 0.8; margin-bottom: 1rem; }
+
+header h1 {
+    font-size: 6rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #00d2ff, #3a7bd5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header .subtitle { font-size: 2.5rem; font-weight: 300; margin-bottom: 3rem; color: #ecf0f1; }
+
+.contact-pill {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.2);
+    font-size: 1.1rem;
+    background: rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.contact-pill:hover {
+    background: white;
+    color: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--glow-blue);
+}
+
+/* --- 7. CARDS & INTERACTIONS --- */
+.card {
+    background: var(--card-bg);
+    padding: 3.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    position: relative;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none; /* For Work Samples links */
+    color: var(--text-color);
+}
+
+/* Stagger the animations */
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+
+.card h3 { 
+    font-size: 2rem; 
+    margin-bottom: 0.5rem; 
+    color: var(--primary);
+}
+
+/* **FIXED LAYOUT** Specific padding only for the long title to prevent overlap AND wrapping */
+.card h3.long-title {
+    padding-right: 70px; 
+}
+
+/* Style for cards placed inside the dark section */
+.dark-section-card {
+    background: #2f3542 !important; /* Dark background */
+    box-shadow: 0 0 40px rgba(0,0,0,0.5) !important;
+}
+.dark-section-card h3 {
+    color: white; 
+}
+
+.card .institution { font-style: italic; color: #a4b0be; margin-bottom: 1rem; display: block; }
+.card ul { margin-top: 1.5rem; padding-left: 1.2rem; }
+.card li { font-size: 1.1rem; margin-bottom: 0.8rem; color: #57606f; }
+
+.date-badge {
+    background: var(--primary);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    position: absolute;
+    top: 3.5rem;
+    right: 3rem; /* Adjusted right position for more title space */
+}
+
+/* --- 8. HOVER GLOW EFFECTS --- */
+
+/* Blue Glow (Jobs & Work Samples) */
+.card.blue-hover:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px var(--glow-blue); z-index: 10; }
+
+/* Red Glow (Education/About) */
+.card.red-hover:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px var(--glow-red); z-index: 10; }
+
+/* Gold Glow (Certificates/Achievements) */
+.card.gold-hover:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px var(--glow-gold); border: 1px solid rgba(255, 215, 0, 0.3); z-index: 10; }
+
+.cert-icon { font-size: 3rem; margin-bottom: 1rem; display: block; animation: softPulse 2s infinite; }
+
+/* --- 9. GRID & SKILLS --- */
+.grid { display: grid; gap: 3rem; }
+.grid-2 { grid-template-columns: 1fr; }
+.grid-3 { grid-template-columns: 1fr; }
+
+@media(min-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .full-width { grid-column: span 2; }
+}
+
+.dark-section { background: var(--primary); color: white; padding: 8rem 0; }
+.white-text { color: white; }
+
+.skill-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+.skill-tag {
+    font-size: 1.3rem; 
+    background: rgba(255,255,255,0.1);
+    padding: 15px 35px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.skill-tag:hover { background: white; color: var(--primary); transform: scale(1.2) rotate(-2deg); box-shadow: 0 0 40px var(--glow-red); }
+.skill-tag.tech:hover { box-shadow: 0 0 40px var(--glow-blue); }
+
+/* --- 10. FOOTER --- */
+footer { padding: 4rem; text-align: center; font-size: 1.2rem; background: #1e272e; color: #7f8c8d; border-top: 1px solid #333; }
